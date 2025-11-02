@@ -1,0 +1,14 @@
+-r base.txt
+
+# PostgreSQL
+psycopg[binary]==3.2.3
+asyncpg==0.29.0
+
+# Production server
+gunicorn==23.0.0
+
+# Monitoring
+sentry-sdk[fastapi]==2.15.0
+
+# Cache
+redis==5.1.1

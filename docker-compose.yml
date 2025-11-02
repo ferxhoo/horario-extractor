@@ -1,0 +1,25 @@
+services:
+  python-dev:
+    image: api-horario:dev
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        ENV: dev
+    container_name: python_fastapi_inclusion
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=development
+      - DEBUG=true
+      - DATABASE_URL=sqlite+aiosqlite:///./dev.db
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+    networks:
+      - python_network
+
+networks:
+  python_network:
+    driver: bridge
